@@ -1,5 +1,13 @@
 package ru.netology;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@NoArgsConstructor
+@AllArgsConstructor
+@Data
+
 public class Radio {
 
     int numberCurrentStation;
@@ -7,7 +15,7 @@ public class Radio {
     int theNumberOfStations = 10;
     int numberMaxStation = 9;
 
-    public Radio(){}
+//    public Radio(){}
 
     public Radio(int theNumberOfStations) {
         if (theNumberOfStations < 1) {
