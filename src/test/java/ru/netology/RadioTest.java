@@ -2,121 +2,144 @@ package ru.netology;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 public class RadioTest {
 
+    // Конструкторы
     @Test
-    public void shouldSetNumberChanelBorderMax() {
+    public void testRadio(){
         Radio radio = new Radio();
+        Assertions.assertEquals(0, radio.getNumberCurrentStation());
+        Assertions.assertEquals(0, radio.getCurrentVolumeSound());
+        Assertions.assertEquals(10, radio.getTheNumberOfStations());
+        Assertions.assertEquals(9, radio.getNumberMaxStation());
+    }
 
-        int newNumberCurrentStation = 9;
+    @ParameterizedTest
+    @CsvSource({
+            "10, -1",
+            "10, 0",
+            "1, 1",
+            "2, 2",
+            "2147483646, 2147483646",
+            "2147483647, 2147483647"
+    })
+    public void testRadioParamTheNumberOfStations(int expected, int theNumberOfStations) {
+        Radio radio = new Radio(theNumberOfStations);
+        Assertions.assertEquals(expected, radio.getTheNumberOfStations());
+    }
 
-        radio.setNumberChanel(newNumberCurrentStation);
-        int expected = 9;
-        int actual = radio.getNumberCurrentStation();
-        Assertions.assertEquals(expected, actual);
+    @ParameterizedTest
+    @CsvSource({
+            "9, -1",
+            "9, 0",
+            "0, 1",
+            "1, 2",
+            "2147483645, 2147483646",
+            "2147483646, 2147483647"
+    })
+    public void testRadioParamNumberMaxStation(int expected, int theNumberOfStations) {
+        Radio radio = new Radio(theNumberOfStations);
+        Assertions.assertEquals(expected, radio.getNumberMaxStation());
     }
-    @Test
-    public void shouldSetNumberChanelBorderMin() {
-        Radio radio = new Radio();
 
-        int newNumberCurrentStation = 0;
+    // Номер текущей радиостанции
+    @ParameterizedTest
+    @CsvSource({
+            "0, -1",
+            "0, 0",
+            "1, 1",
+            "8, 8",
+            "9, 9",
+            "0, 10"
+    })
+    public void testSetNewNumberCurrentStation(int expected, int newNumberCurrentStation) {
+        Radio radio = new Radio();
+        radio.setNumberCurrentStation(newNumberCurrentStation);
+        Assertions.assertEquals(expected, radio.getNumberCurrentStation());
+    }
 
-        radio.setNumberChanel(newNumberCurrentStation);
-        int expected = 0;
-        int actual = radio.getNumberCurrentStation();
-        Assertions.assertEquals(expected, actual);
+    @ParameterizedTest
+    @CsvSource({
+            "0, 1",
+            "1, 2",
+            "2147483645, 2147483646",
+            "2147483646, 2147483647"
+    })
+    public void testSetNextNumberCurrentStation(int expected, int theNumberOfStations) {
+        Radio radio = new Radio(theNumberOfStations);
+        for (int i = 1; i < theNumberOfStations; i++) {
+            radio.next();
+        }
+        Assertions.assertEquals(expected, radio.getNumberCurrentStation());
     }
-    @Test
-    public void shouldSetNumberChanelNegative() {
-        Radio radio = new Radio();
 
-        int newNumberCurrentStation = -1;
+    @ParameterizedTest
+    @CsvSource({
+            "0, 1",
+            "0, 2",
+            "0, 2147483646"
+    })
+    public void testSetNextNumberCurrentStationAfterMax(int expected, int theNumberOfStations) {
+        Radio radio = new Radio(theNumberOfStations);
+        for (int i = 1; i <= theNumberOfStations; i++) {
+            radio.next();
+        }
+        Assertions.assertEquals(expected, radio.getNumberCurrentStation());
+    }
 
-        int expected = radio.getNumberCurrentStation();
-        radio.setNumberChanel(newNumberCurrentStation);
-        int actual = radio.getNumberCurrentStation();
-        Assertions.assertEquals(expected, actual);
+    @ParameterizedTest
+    @CsvSource({
+            "0, 1",
+            "0, 2",
+            "0, 2147483646",
+            "0, 2147483647"
+    })
+    public void testSetPrevNumberCurrentStation(int expected, int theNumberOfStations) {
+        Radio radio = new Radio(theNumberOfStations);
+        for (int i = theNumberOfStations; i > 0; i--) {
+            radio.prev();
+        }
+        Assertions.assertEquals(expected, radio.getNumberCurrentStation());
     }
-    @Test
-    public void shouldSetNumberChanelBiggerMax() {
-        Radio radio = new Radio();
 
-        int newNumberCurrentStation = 10;
+    @ParameterizedTest
+    @CsvSource({
+            "0, 1",
+            "1, 2",
+            "2147483645, 2147483646",
+            "2147483646, 2147483647"
+    })
+    public void testSetPrevNumberCurrentStationAfterMin(int expected, int theNumberOfStations) {
+        Radio radio = new Radio(theNumberOfStations);
+        for (int i = theNumberOfStations; i >= 0; i--) {
+            radio.prev();
+        }
+        Assertions.assertEquals(expected, radio.getNumberCurrentStation());
+    }
 
-        int expected = radio.getNumberCurrentStation();
-        radio.setNumberChanel(newNumberCurrentStation);
-        int actual = radio.getNumberCurrentStation();
-        Assertions.assertEquals(expected, actual);
-    }
+    // Уровень громкости
+
     @Test
-    public void shouldSetNextChanelNormal() {
+    public void testIncreaseVolumeSound() {
         Radio radio = new Radio();
-        radio.setNumberChanel(6);
-        radio.next();
-        int expected = 7;
-        int actual = radio.getNumberCurrentStation();
-        Assertions.assertEquals(expected, actual);
+        for (int i = 0; i <= 101; i++) {
+            radio.increaseVolumeSound();
+        }
+        int expected = 100;
+        Assertions.assertEquals(expected, radio.getCurrentVolumeSound());
     }
+
     @Test
-    public void shouldSetNextChanelMax() {
-        Radio radio = new Radio();
-        radio.setNumberChanel(9);
-        radio.next();
-        int expected = 0;
-        int actual = radio.getNumberCurrentStation();
-        Assertions.assertEquals(expected, actual);
-    }
-    @Test
-    public void shouldSetPrevChanelNormal() {
-        Radio radio = new Radio();
-        radio.setNumberChanel(6);
-        radio.prev();
-        int expected = 5;
-        int actual = radio.getNumberCurrentStation();
-        Assertions.assertEquals(expected, actual);
-    }
-    @Test
-    public void shouldSetPrevChanelMin() {
-        Radio radio = new Radio();
-        radio.prev();
-        int expected = 9;
-        int actual = radio.getNumberCurrentStation();
-        Assertions.assertEquals(expected, actual);
-    }
-    @Test
-    public void shouldSetIncreaseVolumeSoundNormal() {
-        Radio radio = new Radio();
-        radio.setCurrentVolumeSound(66);
-        radio.increaseVolumeSound();
-        int expected = 67;
-        int actual = radio.getCurrentVolumeSound();
-        Assertions.assertEquals(expected, actual);
-    }
-    @Test
-    public void shouldSetIncreaseVolumeSoundMax() {
+    public void testReductionVolumeSound() {
         Radio radio = new Radio();
         radio.setCurrentVolumeSound(100);
-        radio.increaseVolumeSound();
-        int expected = 100;
-        int actual = radio.getCurrentVolumeSound();
-        Assertions.assertEquals(expected, actual);
-    }
-    @Test
-    public void shouldSetReductionVolumeSoundNormal() {
-        Radio radio = new Radio();
-        radio.setCurrentVolumeSound(66);
-        radio.reductionVolumeSound();
-        int expected = 65;
-        int actual = radio.getCurrentVolumeSound();
-        Assertions.assertEquals(expected, actual);
-    }
-    @Test
-    public void shouldSetReductionVolumeSoundMin() {
-        Radio radio = new Radio();
-        radio.reductionVolumeSound();
+        for (int i = 100; i >= -1; i--) {
+            radio.reductionVolumeSound();
+        }
         int expected = 0;
-        int actual = radio.getCurrentVolumeSound();
-        Assertions.assertEquals(expected, actual);
+        Assertions.assertEquals(expected, radio.getCurrentVolumeSound());
     }
 }
