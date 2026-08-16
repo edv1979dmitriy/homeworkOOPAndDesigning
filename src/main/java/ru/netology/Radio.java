@@ -15,30 +15,12 @@ public class Radio {
     int theNumberOfStations = 10;
     int numberMaxStation = 9;
 
-//    public Radio(){}
-
     public Radio(int theNumberOfStations) {
         if (theNumberOfStations < 1) {
             return;
         }
         this.theNumberOfStations = theNumberOfStations;
         this.numberMaxStation = theNumberOfStations - 1;
-    }
-
-    public  int getTheNumberOfStations() {
-        return theNumberOfStations;
-    }
-
-    public int getNumberMaxStation() {
-        return numberMaxStation;
-    }
-
-    public int getNumberCurrentStation(){
-        return numberCurrentStation;
-    }
-
-    public int getCurrentVolumeSound() {
-        return currentVolumeSound;
     }
 
     public void setNumberCurrentStation(int newNumberCurrentStation) {
@@ -65,10 +47,6 @@ public class Radio {
         } else {
             numberCurrentStation--;
         }
-    }
-
-    public void setCurrentVolumeSound(int newCurrentVolumeSound) {
-        currentVolumeSound = newCurrentVolumeSound;
     }
 
     public void increaseVolumeSound() {
